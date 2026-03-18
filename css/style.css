@@ -17,3 +17,473 @@ body { font-family: var(--font-body); color: var(--color-text); background-color
 img { max-width: 100%; height: auto; display: block; }
 .section-title { font-family: var(--font-heading); font-size: 2rem; text-align: center; margin-bottom: 3rem; color: var(--color-text); }
 section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+/* =====================
+   Task 2: Hero Section
+   ===================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-color: #2c3e50;
+  overflow: hidden;
+  padding: 0;
+  max-width: none;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.55);
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+}
+
+.hero__profile {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 2rem;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  opacity: 0;
+}
+
+.hero__profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 6px;
+  color: var(--color-point);
+  margin-bottom: 1rem;
+  opacity: 0;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.hero__title .char {
+  display: inline-block;
+  opacity: 0;
+}
+
+.hero__description {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+}
+
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+}
+
+.hero__arrow {
+  font-size: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: 1.75rem;
+  }
+  .hero__profile {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* ==========================
+   Task 3: Timeline Section
+   ========================== */
+.timeline {
+  position: relative;
+}
+
+.timeline__line {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline__line::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-point);
+}
+
+.timeline__item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.timeline__item:nth-child(odd) {
+  flex-direction: row;
+  padding-right: calc(50% + 2rem);
+  text-align: right;
+}
+
+.timeline__item:nth-child(even) {
+  flex-direction: row-reverse;
+  padding-left: calc(50% + 2rem);
+  text-align: left;
+}
+
+.timeline__year {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.timeline__card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--color-letter-border);
+}
+
+.timeline__card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline__card p {
+  color: var(--color-subtext);
+  font-size: 0.9rem;
+}
+
+.timeline__card img {
+  border-radius: 8px;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .timeline__line::before {
+    left: 1rem;
+  }
+  .timeline__item:nth-child(odd),
+  .timeline__item:nth-child(even) {
+    flex-direction: row;
+    padding-left: 3.5rem;
+    padding-right: 0;
+    text-align: left;
+  }
+  .timeline__year {
+    left: 1rem;
+  }
+}
+
+/* ============================
+   Task 4: Gallery + Lightbox
+   ============================ */
+.gallery {
+  background: white;
+  padding: 5rem 1.5rem;
+  max-width: none;
+}
+
+.gallery__swiper {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery__swiper .swiper-slide img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.gallery__swiper .swiper-button-prev,
+.gallery__swiper .swiper-button-next {
+  color: var(--color-accent);
+}
+
+.gallery__swiper .swiper-pagination-bullet-active {
+  background: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .gallery__swiper .swiper-slide img {
+    height: 300px;
+  }
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ===================
+   Task 5: Letters
+   =================== */
+.letters__container {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.letter {
+  background: var(--color-letter-bg);
+  border: 1px solid var(--color-letter-border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.letter__body {
+  font-family: var(--font-letter);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.letter__body::before {
+  content: open-quote;
+  font-size: 3rem;
+  color: var(--color-point);
+  font-family: var(--font-heading);
+  line-height: 0;
+  vertical-align: -0.5rem;
+  margin-right: 0.25rem;
+}
+
+.letter__signature {
+  text-align: right;
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .letter {
+    padding: 1.5rem;
+  }
+}
+
+/* ====================
+   Task 6: Guestbook
+   ==================== */
+.guestbook {
+  background: white;
+  padding: 5rem 1.5rem;
+  max-width: none;
+}
+
+.guestbook__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.guestbook__card {
+  background: var(--color-bg);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--color-letter-border);
+}
+
+.guestbook__card-name {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.guestbook__card-relation {
+  font-size: 0.8rem;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.guestbook__card-message {
+  color: var(--color-subtext);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .guestbook__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .guestbook__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================
+   Task 7: BGM Player
+   ===================== */
+.bgm-player {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50px;
+  padding: 0.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transition: padding 0.3s;
+}
+
+.bgm-player__btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-accent);
+  color: white;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.bgm-player__btn:hover {
+  background: var(--color-text);
+}
+
+.bgm-player__btn.playing {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.bgm-player__volume {
+  width: 0;
+  opacity: 0;
+  transition: width 0.3s, opacity 0.3s;
+  accent-color: var(--color-accent);
+}
+
+.bgm-player.expanded .bgm-player__volume {
+  width: 80px;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .bgm-player {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .bgm-player__btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+/* ======================================
+   Task 8: ScrollTrigger Animations + Footer
+   ====================================== */
+.footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  max-width: none;
+  background: var(--color-text);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.footer__family {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  color: var(--color-point);
+  margin-top: 0.5rem;
+}
