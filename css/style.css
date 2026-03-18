@@ -1,0 +1,19 @@
+:root {
+  --color-bg: #f9f5f0;
+  --color-point: #e8c4a0;
+  --color-accent: #d4886b;
+  --color-text: #2c3e50;
+  --color-subtext: #7f8c8d;
+  --color-letter-bg: #fffdf7;
+  --color-letter-border: #e8dcc8;
+  --font-heading: 'Noto Serif KR', serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+  --font-letter: 'Nanum Myeongjo', serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--color-text); background-color: var(--color-bg); line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+.section-title { font-family: var(--font-heading); font-size: 2rem; text-align: center; margin-bottom: 3rem; color: var(--color-text); }
+section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
